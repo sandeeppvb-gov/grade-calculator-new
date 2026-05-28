@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #4facfe;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #007bff;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f4f4f4;
+            border-radius: 10px;
+        }
+
+        .result p {
+            font-size: 18px;
+            margin: 8px 0;
+            color: #333;
+        }
+
+        .grade {
+            font-size: 22px;
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Grade Calculator</h2>
+
+        <input type="number" id="sub1" placeholder="Enter marks for Subject 1">
+        <input type="number" id="sub2" placeholder="Enter marks for Subject 2">
+        <input type="number" id="sub3" placeholder="Enter marks for Subject 3">
+        <input type="number" id="sub4" placeholder="Enter marks for Subject 4">
+        <input type="number" id="sub5" placeholder="Enter marks for Subject 5">
+
+        <button onclick="calculateGrade()">Calculate</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function calculateGrade() {
+
+            let sub1 = parseFloat(document.getElementById("sub1").value) || 0;
+            let sub2 = parseFloat(document.getElementById("sub2").value) || 0;
+            let sub3 = parseFloat(document.getElementById("sub3").value) || 0;
+            let sub4 = parseFloat(document.getElementById("sub4").value) || 0;
+            let sub5 = parseFloat(document.getElementById("sub5").value) || 0;
+
+            // Calculate total and average
+            let total = sub1 + sub2 + sub3 + sub4 + sub5;
+            let average = total / 5;
+
+            // Determine grade
+            let grade = "";
+
+            if (average >= 90) {
+                grade = "A+";
+            } else if (average >= 80) {
+                grade = "A";
+            } else if (average >= 70) {
+                grade = "B";
+            } else if (average >= 60) {
+                grade = "C";
+            } else if (average >= 50) {
+                grade = "D";
+            } else {
+                grade = "F";
+            }
+
+            // Display result
+            document.getElementById("result").innerHTML = `
+                <p><strong>Total Marks:</strong> ${total}</p>
+                <p><strong>Average Marks:</strong> ${average.toFixed(2)}</p>
+                <p class="grade">Grade: ${grade}</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
